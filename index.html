@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ses Sayfam</title>
+</head>
+<body>
+  <h1>Otomatik Ses Sayfası</h1>
+
+  <audio id="otomatikSes" autoplay>
+    <source src="ses1.mp3" type="audio/mpeg">
+    Tarayıcınız ses çalmayı desteklemiyor.
+  </audio>
+
+  <script>
+    // Bazı tarayıcılarda otomatik çalışması için kullanıcı etkileşimi beklenebilir
+    window.addEventListener("load", function () {
+      var ses = document.getElementById("otomatikSes");
+      ses.play().catch(function (error) {
+        console.log("Otomatik oynatma engellendi. Kullanıcı etkileşimi gerekli.");
+      });
+    });
+  </script>
+</body>
+</html>
